@@ -1,0 +1,38 @@
+import { formatCurrency } from "@/lib/utils";
+
+import React from "react";
+import { Image, Text, View } from "react-native";
+
+const UpcomingSubscriptionCard = ({
+  name,
+  price,
+  daysleft,
+  icon,
+  currency,
+}: UpcomingSubscription) => {
+  return (
+    <View className={`upcoming-card`}>
+      <View className={`upcoming-row`}>
+        <Image
+          source={icon}
+          className={`upcoming-icon`}
+        />
+        <View>
+          <Text>{formatCurrency(price, currency)}</Text>
+          <Text className={`upcoming-meta`}>
+            {daysleft > 1 ? `${daysleft} days left` : "Last day"}
+          </Text>
+        </View>
+      </View>
+
+      <Text
+        className={`upcoming-name`}
+        numberOfLines={1}
+      >
+        {name}
+      </Text>
+    </View>
+  );
+};
+
+export default UpcomingSubscriptionCard;
